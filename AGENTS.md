@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Use TanStack content routes in `src/routes` rather than a parallel pages directory; this keeps native routing, metadata and code splitting intact.
+- Keep all frontend travel fixtures in `src/data/mockData.ts`, types in `src/types`, reusable UI in `src/components`, and itinerary logic in one pure `generateItinerary` function; this allows replacement with an API without changing the screens.
+- Keep planner results and list filters in validated URL search parameters; itineraries must be reproducible without storage or a backend.
+- Exclude seasonally unsafe road stops and use local rest days when the next drive exceeds the selected pace; the planner must not imply a long mountain transfer fits in a short day.
+- Keep unverified homestay fixtures clearly labelled and never invent callable listing numbers; emergency call controls only use public helplines.

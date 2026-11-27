@@ -1,0 +1,290 @@
+import type { Destination, Homestay, EmergencyContact, Interest } from "@/types/travel";
+import hills from "@/assets/himalayas.jpg.asset.json";
+import rishikesh from "@/assets/rishikesh.jpg.asset.json";
+import nainital from "@/assets/nainital.jpg.asset.json";
+import auli from "@/assets/auli.jpg.asset.json";
+export const heroImage = hills.url;
+export const months = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+export const interests: Interest[] = [
+  "Pilgrimage",
+  "Trekking",
+  "Nature",
+  "Hill stations",
+  "Adventure",
+];
+const road =
+  "Mountain roads are winding. Travel in daylight and check local road advisories before departure.";
+const weather =
+  "Carry layers and a rain shell. Conditions can change quickly; check the forecast each morning.";
+const tips = (altitude: string) => ({ altitude, road, weather });
+export const destinations: Destination[] = [
+  {
+    id: "rishikesh",
+    name: "Rishikesh",
+    region: "Garhwal",
+    altitude_m: 372,
+    best_months: [2, 3, 4, 5, 9, 10, 11],
+    avoid_months: [7, 8],
+    closed_months: [],
+    interests: ["Nature", "Adventure", "Pilgrimage"],
+    description:
+      "Where the Ganga meets the foothills. Wander riverside ghats, catch the evening aarti, and find a quieter rhythm in the yoga capital of the world.",
+    tips: tips("Low altitude, but summer afternoons can be hot. Keep water with you."),
+    drive_times_to_others: {
+      mussoorie: 2.5,
+      auli: 8,
+      chopta: 6,
+      kedarnath: 7,
+      nainital: 6.5,
+      corbett: 4.5,
+      munsiyari: 12,
+    },
+    image: rishikesh.url,
+    image_alt: "Illustrative view of the Ganga and a suspension bridge in Rishikesh",
+    highlight: "Riverside calm & a little adventure",
+  },
+  {
+    id: "mussoorie",
+    name: "Mussoorie",
+    region: "Garhwal",
+    altitude_m: 2005,
+    best_months: [3, 4, 5, 6, 9, 10, 11],
+    avoid_months: [7, 8],
+    closed_months: [],
+    interests: ["Nature", "Hill stations"],
+    description:
+      "Pine-scented walks, old hill-town lanes, and wide Doon Valley views. Explore Landour early, away from the bustle of the Mall Road.",
+    tips: tips("Walk slowly on steep lanes. Nights are much cooler than the plains."),
+    drive_times_to_others: {
+      rishikesh: 2.5,
+      auli: 9,
+      chopta: 7,
+      kedarnath: 8,
+      nainital: 8,
+      corbett: 6,
+      munsiyari: 13,
+    },
+    image: hills.url,
+    image_alt: "Illustrative forested Himalayan hills",
+    highlight: "Slow walks & valley views",
+  },
+  {
+    id: "nainital",
+    name: "Nainital",
+    region: "Kumaon",
+    altitude_m: 2084,
+    best_months: [3, 4, 5, 6, 9, 10, 11],
+    avoid_months: [7, 8],
+    closed_months: [],
+    interests: ["Nature", "Hill stations"],
+    description:
+      "A lake tucked into a bowl of forested hills. Take an easy lakeside walk, explore the old market, and leave time for the quieter lakes nearby.",
+    tips: tips("Allow an easy first afternoon. Hillside walks can be steep."),
+    drive_times_to_others: {
+      corbett: 2.5,
+      munsiyari: 9,
+      rishikesh: 6.5,
+      mussoorie: 8,
+      auli: 11,
+      chopta: 10,
+      kedarnath: 11,
+    },
+    image: nainital.url,
+    image_alt: "Illustrative view of Naini Lake and its surrounding hill town",
+    highlight: "Lake days & mountain air",
+  },
+  {
+    id: "auli",
+    name: "Auli",
+    region: "Garhwal",
+    altitude_m: 2800,
+    best_months: [1, 2, 3, 4, 5, 6, 10, 11, 12],
+    avoid_months: [7, 8],
+    closed_months: [],
+    interests: ["Trekking", "Nature", "Adventure"],
+    description:
+      "Alpine meadows, oak woods, and a front-row view of Nanda Devi. Winter brings snow; autumn brings crisp skies and unhurried mountain walks.",
+    tips: tips("At 2,800 m, spend your first day gently. Descend if altitude symptoms persist."),
+    drive_times_to_others: {
+      chopta: 4.5,
+      kedarnath: 6,
+      rishikesh: 8,
+      mussoorie: 9,
+      nainital: 11,
+      corbett: 10,
+      munsiyari: 13,
+    },
+    image: auli.url,
+    image_alt: "Illustrative Auli meadow overlooking snowy Himalayan peaks",
+    highlight: "Big peaks. A slower pace.",
+  },
+  {
+    id: "chopta",
+    name: "Chopta–Tungnath",
+    region: "Garhwal",
+    altitude_m: 2680,
+    best_months: [4, 5, 6, 9, 10, 11],
+    avoid_months: [1, 2, 7, 8, 12],
+    closed_months: [],
+    interests: ["Trekking", "Nature", "Pilgrimage"],
+    description:
+      "A small meadow base for the climb to Tungnath. The trail rises to 3,680 m through rhododendron woods, with sweeping mountain views on clear days.",
+    tips: tips(
+      "Tungnath is higher than Chopta. Start early, pace yourself, and avoid trekking in snow without a local guide.",
+    ),
+    drive_times_to_others: {
+      auli: 4.5,
+      kedarnath: 3,
+      rishikesh: 6,
+      mussoorie: 7,
+      nainital: 10,
+      corbett: 9,
+      munsiyari: 12,
+    },
+    image: hills.url,
+    image_alt: "Illustrative green Himalayan ridges near Chopta",
+    highlight: "Meadows & sacred mountain trails",
+  },
+  {
+    id: "kedarnath",
+    name: "Kedarnath",
+    region: "Garhwal",
+    altitude_m: 3583,
+    best_months: [5, 6, 9, 10],
+    avoid_months: [7, 8],
+    closed_months: [1, 2, 3, 4, 11, 12],
+    interests: ["Pilgrimage", "Trekking"],
+    description:
+      "A revered Himalayan shrine reached by a demanding trek from Gaurikund. Opening dates change annually; confirm official dates and registration before travelling.",
+    tips: {
+      altitude:
+        "The shrine is at 3,583 m. Acclimatise first and seek medical advice if you have heart or breathing conditions.",
+      road: "Drive estimates end at Sonprayag. The Gaurikund–Kedarnath trek needs a separate full day; allow an additional return day.",
+      weather:
+        "Temple access is seasonal. Snow, rain and landslides can interrupt travel even during the open season.",
+    },
+    drive_times_to_others: {
+      chopta: 3,
+      auli: 6,
+      rishikesh: 7,
+      mussoorie: 8,
+      nainital: 11,
+      corbett: 10,
+      munsiyari: 13,
+    },
+    image: hills.url,
+    image_alt: "Illustrative Himalayan mountain landscape",
+    highlight: "A sacred high-altitude journey",
+  },
+  {
+    id: "corbett",
+    name: "Jim Corbett",
+    region: "Kumaon",
+    altitude_m: 400,
+    best_months: [1, 2, 3, 4, 5, 6, 10, 11, 12],
+    avoid_months: [7, 8, 9],
+    closed_months: [],
+    interests: ["Nature", "Adventure"],
+    description:
+      "Sal forests, riverbeds, and remarkable wildlife around Ramnagar. Safari zones open on different dates; permits and sightings are never guaranteed.",
+    tips: {
+      altitude: "Low elevation. Carry drinking water and sun protection on safaris.",
+      road: "Use authorised safari operators. Book zone-specific permits through official channels.",
+      weather:
+        "Several core safari zones close during monsoon. Confirm your zone’s opening date before booking.",
+    },
+    drive_times_to_others: {
+      nainital: 2.5,
+      munsiyari: 10,
+      rishikesh: 4.5,
+      mussoorie: 6,
+      auli: 10,
+      chopta: 9,
+      kedarnath: 10,
+    },
+    image: rishikesh.url,
+    image_alt: "Illustrative Uttarakhand river and forest landscape, not a park photograph",
+    highlight: "Forest trails & wild encounters",
+  },
+  {
+    id: "munsiyari",
+    name: "Munsiyari",
+    region: "Kumaon",
+    altitude_m: 2200,
+    best_months: [3, 4, 5, 6, 9, 10, 11],
+    avoid_months: [1, 2, 7, 8, 12],
+    closed_months: [],
+    interests: ["Trekking", "Nature", "Adventure"],
+    description:
+      "A remote Kumaon village facing the Panchachuli peaks. Come for gentle village walks, local wool crafts, and longer treks with an experienced guide.",
+    tips: tips("Arrive gradually and take a restful first day. Higher treks need acclimatisation."),
+    drive_times_to_others: {
+      nainital: 9,
+      corbett: 10,
+      rishikesh: 12,
+      mussoorie: 13,
+      auli: 13,
+      chopta: 12,
+      kedarnath: 13,
+    },
+    image: auli.url,
+    image_alt: "Illustrative alpine Himalayan meadow, not a Munsiyari photograph",
+    highlight: "Quiet villages & distant peaks",
+  },
+];
+export const homestays: Homestay[] = destinations.map((d, i) => ({
+  id: `stay-${d.id}`,
+  destination_id: d.id,
+  name:
+    [
+      "Ganga Courtyard Stay",
+      "Pine & Porch Homestay",
+      "Lakeview Family Stay",
+      "Oak Meadow Homestay",
+      "Chopta Village Stay",
+      "Sonprayag Guest House",
+      "Sal Forest Homestay",
+      "Panchachuli Village Stay",
+    ][i] ?? "Village Homestay",
+  phone: "Contact not verified",
+  price_range: i === 5 ? "₹1,800–3,000 / night" : "₹1,200–2,500 / night",
+}));
+export const emergency_contacts: EmergencyContact[] = [
+  {
+    id: "police",
+    name: "Police / All emergencies",
+    phone: "112",
+    description: "National emergency response — police, fire and urgent assistance.",
+  },
+  {
+    id: "ambulance",
+    name: "Ambulance",
+    phone: "108",
+    description: "Emergency medical assistance in Uttarakhand.",
+  },
+  {
+    id: "disaster",
+    name: "Disaster control",
+    phone: "1070",
+    description: "State emergency operations for landslides, floods and disasters.",
+  },
+  {
+    id: "tourist",
+    name: "Tourist helpline",
+    phone: "1363",
+    description: "India’s tourist assistance helpline. For immediate danger, call 112.",
+  },
+];
